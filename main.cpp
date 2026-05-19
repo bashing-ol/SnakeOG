@@ -6,6 +6,7 @@
 #include <deque>
 
 using namespace std; 
+using Vec2 = Vector2;
 const int cellsize = 30; 
 const int cellcount = 25;
 double lastupdate = 0; 
@@ -19,7 +20,7 @@ bool eventriggered(double interval) {
 	return false; 
 
 }
-bool elementInDeque(Vector2 element, deque<Vector2> deque) {
+bool elementInDeque(Vec2 element, deque<Vec2> deque) {
 	for (unsigned int i = 0; i < deque.size(); i++) {
 		if (Vector2Equals(deque[i], element)) {
 			return true; 
@@ -70,8 +71,8 @@ private:
 };
 class Food {
 public:
-	Vector2 position;
-	Food(deque<Vector2> snakebody) {
+	Vec2 position;
+	Food(deque<Vec2> snakebody) {
 		Image img = LoadImage("asset/food.png");
 		texture = LoadTextureFromImage(img);
 		UnloadImage(img);
@@ -80,14 +81,14 @@ public:
 	void draw() {
 		DrawTexture(texture,position.x * cellsize, position.y * cellsize, WHITE);
 	}
-	Vector2 GenerateRandomCell() {
+	Vec2 GenerateRandomCell() {
 		float x = GetRandomValue(0, cellcount - 1);
 		float y = GetRandomValue(0, cellcount - 1);
-		return Vector2{ x , y }; 
+		return Vec2{ x , y }; 
 
 	}
-	Vector2 GenerateRamdomPos(deque<Vector2>snakeBody) {
-		Vector2 position = GenerateRandomCell();
+	Vec2 GenerateRamdomPos(deque<Vec2>snakeBody) {
+		Vec2 position = GenerateRandomCell();
 		while (elementInDeque(position, snakeBody)) {
 			position = GenerateRandomCell();
 		}
@@ -106,8 +107,8 @@ class Snake{
 public: 
 	bool addSegment = false;
 
-	Vector2 Direction{ 1,0 };
-	deque<Vector2> body = { Vector2{6,9}, Vector2{5,9},Vector2{4,9} };
+	Vec2 Direction{ 1,0 };
+	deque<Vec2> body = { Vec2{6,9}, Vec2{5,9},Vec2{4,9} };
 	void draw() {
 		for (int i = 0; i < body.size(); i++) {
 			float x = body[i].x; 
@@ -130,7 +131,7 @@ public:
 		
 	}
 	void reset() {
-		body = { Vector2{6,9},Vector2{5,9},Vector2{4,9} };
+		body = { Vec2{6,9},Vec2{5,9},Vec2{4,9} };
 		Direction = { 1, 0 };
 	}
 };
